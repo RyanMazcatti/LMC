@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel da Gestora | Letícia Dutra — LMC Imobiliária Ltda</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Painel de gerenciamento de imóveis da LMC Imobiliária Ltda. Cadastre, edite, exclua e controle a exibição na vitrine." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Crect x=%272%27 y=%272%27 width=%2744%27 height=%2744%27 rx=%2711%27 fill=%27%23fff%27 stroke=%27%23DF6C2C%27 stroke-width=%273.4%27/%3E%3Cpath d=%27M11 25L24 12L37 25M16 27v6a5 5 0 0 0 5 5h6a5 5 0 0 0 5-5v-6%27 fill=%27none%27 stroke=%27%23006BB3%27 stroke-width=%274%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E" />
+</head>
+<body>
+
+  <!-- Official Institutional Top Bar -->
+  <div class="top-official-bar">
+    <div class="container top-official-inner">
+      <div class="top-official-left">
+        <span><strong>LMC Imobiliária Ltda</strong> • CRECI-RJ 12174</span>
+        <span class="top-official-sep">|</span>
+        <span><strong>Letícia Dutra</strong> — Gestora Imobiliária • CRECI-RJ 071324</span>
+        <span class="top-official-sep">|</span>
+        <span>Av. Olof Palme, 765, sala 402 — Barra Olímpica</span>
+      </div>
+      <div class="top-official-right">
+        <a class="top-official-link" href="tel:+552124427634">(21) 2442-7634</a>
+        <span class="top-official-sep">|</span>
+        <a class="top-official-link" href="https://instagram.com/corretoraleticiadutra" target="_blank" rel="noopener">@corretoraleticiadutra</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="Letícia Dutra — Gestora Imobiliária">
+        <div class="brand-mark">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 25L24 9L40 25" stroke="#006BB3" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 27V34C14 37.3137 16.6863 40 20 40H28C31.3137 40 34 37.3137 34 34V27" stroke="#006BB3" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-wordmark">
+          <span class="brand-name">Leticia Dutra</span>
+          <span class="brand-subtitle">Gestora Imobiliária</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link">Vitrine</a>
+        <a href="servicos.html" class="nav-link">Nossos Serviços</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline">Ver Vitrine</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login exclusivo da gestora -->
+    <section class="section admin-gate" id="admin-gate" hidden>
+      <div class="container">
+        <div class="login-card">
+          <div class="brand-mark login-mark">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M8 25L24 9L40 25" stroke="#006BB3" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 27V34C14 37.3137 16.6863 40 20 40H28C31.3137 40 34 37.3137 34 34V27" stroke="#006BB3" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <!-- Entrar -->
+          <div id="gate-login">
+            <span class="eyebrow">Área exclusiva</span>
+            <h1 class="login-title">Painel da gestora</h1>
+            <p class="login-desc">Entre com o e-mail e a senha da gestora para cadastrar, editar e controlar os imóveis da vitrine.</p>
+            <form id="login-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="login-email">E-mail</label>
+                <input type="email" id="login-email" class="input-control" autocomplete="username" placeholder="seu@email.com" required />
+              </div>
+              <div class="form-group" style="margin-top: 14px;">
+                <label class="form-label" for="login-password">Senha</label>
+                <input type="password" id="login-password" class="input-control" autocomplete="current-password" placeholder="Sua senha" required />
+              </div>
+              <div id="login-message" class="form-alert" hidden></div>
+              <button type="submit" id="btn-login" class="btn btn-navy btn-lg" style="width: 100%; margin-top: 20px;">Entrar no painel</button>
+              <button type="button" id="btn-forgot" class="link-btn">Esqueci minha senha</button>
+            </form>
+          </div>
+
+          <!-- Login sem permissão -->
+          <div id="gate-denied" hidden>
+            <span class="eyebrow">Acesso restrito</span>
+            <h1 class="login-title">Este login não tem permissão</h1>
+            <p class="login-desc">A conta <strong id="denied-email"></strong> entrou, mas não está liberada como gestora desta vitrine.</p>
+            <button type="button" id="btn-denied-logout" class="btn btn-navy btn-lg" style="width: 100%;">Sair e entrar com outra conta</button>
+          </div>
+
+          <!-- Definir nova senha (link do e-mail de recuperação) -->
+          <div id="gate-reset" hidden>
+            <span class="eyebrow">Nova senha</span>
+            <h1 class="login-title">Defina sua nova senha</h1>
+            <p class="login-desc">Escolha uma senha com pelo menos 8 caracteres.</p>
+            <form id="reset-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="reset-password">Nova senha</label>
+                <input type="password" id="reset-password" class="input-control" autocomplete="new-password" minlength="8" required />
+              </div>
+              <div class="form-group" style="margin-top: 14px;">
+                <label class="form-label" for="reset-password-2">Repita a nova senha</label>
+                <input type="password" id="reset-password-2" class="input-control" autocomplete="new-password" minlength="8" required />
+              </div>
+              <div id="reset-message" class="form-alert" hidden></div>
+              <button type="submit" id="btn-reset" class="btn btn-navy btn-lg" style="width: 100%; margin-top: 20px;">Salvar nova senha</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="admin-app" style="padding-top: 44px;" hidden>
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 28px;">
+          <div>
+            <span class="eyebrow">Painel da Gestora</span>
+            <h1 class="section-title">Gerenciar Imóveis</h1>
+            <p class="section-desc">Cadastre imóveis reais, edite informações, exclua ou marque como vendido/alugado para retirar imediatamente da vitrine.</p>
+          </div>
+          <div class="session-box">
+            <span class="session-user" id="session-user"></span>
+            <a href="index.html" class="btn btn-navy btn-sm">Abrir Vitrine Pública</a>
+            <button type="button" id="btn-logout" class="btn btn-ghost btn-sm" hidden>Sair</button>
+          </div>
+        </div>
+
+        <div class="mode-banner" id="local-mode-banner" hidden>
+          <strong>Modo local de demonstração.</strong>
+          Os imóveis cadastrados aqui ficam salvos só neste navegador e não aparecem para os visitantes.
+          Para publicar de verdade, preencha o <code>config.js</code> com os dados do Supabase (veja o <code>README.md</code>).
+        </div>
+
+        <div class="manager-layout">
+          <!-- Left: Add / Edit Property Form -->
+          <div class="manager-panel manager-panel--sticky">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+              <h2 id="form-heading" style="font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; color: var(--navy-900);">Novo Imóvel</h2>
+              <button type="button" id="btn-cancel-edit" class="btn btn-ghost btn-sm" style="display: none;">Cancelar edição</button>
+            </div>
+
+            <form id="property-form">
+              <input type="hidden" id="prop-id" value="" />
+
+              <!-- Photo Upload + URL -->
+              <div class="form-group" style="margin-bottom: 16px;">
+                <label class="form-label">Foto do imóvel</label>
+                <div class="upload-dropzone" id="upload-dropzone">
+                  <img id="photo-preview" class="upload-preview" style="display: none;" alt="Pré-visualização da foto" />
+                  <div id="upload-placeholder">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#006BB3" stroke-width="2" style="margin: 0 auto 8px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    <div style="font-size: 0.85rem; font-weight: 700; color: var(--navy-900);">Clique para escolher uma foto</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">JPG, PNG ou WEBP</div>
+                  </div>
+                  <input type="file" id="prop-foto-file" accept="image/*" style="position: absolute; inset: 0; opacity: 0; cursor: pointer;" />
+                </div>
+                <input type="url" id="prop-foto-url" class="input-control" placeholder="Ou cole o link (URL) da foto aqui..." style="margin-top: 8px; font-size: 0.84rem;" />
+                <button type="button" id="btn-remove-photo" class="btn btn-ghost btn-sm" style="display: none; margin-top: 6px; width: fit-content;">Remover foto</button>
+              </div>
+
+              <div class="form-grid" style="gap: 14px;">
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="prop-titulo">Título do anúncio <span>*</span></label>
+                  <input type="text" id="prop-titulo" class="input-control" placeholder="Ex.: Apartamento 3 quartos com varanda gourmet" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="prop-finalidade">Finalidade <span>*</span></label>
+                  <select id="prop-finalidade" class="select-control" required>
+                    <option value="comprar">Comprar (Venda)</option>
+                    <option value="alugar">Alugar (Locação)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="prop-tipo">Tipo <span>*</span></label>
+                  <select id="prop-tipo" class="select-control" required>
+                    <option value="Apartamento">Apartamento</option>
+                    <option value="Casa">Casa</option>
+                    <option value="Cobertura">Cobertura</option>
+                    <option value="Studio / Kitnet">Studio / Kitnet</option>
+                    <option value="Sala Comercial">Sala Comercial</option>
+                    <option value="Loja">Loja</option>
+                    <option value="Terreno">Terreno</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="prop-preco">Preço (R$) <span>*</span></label>
+                  <input type="number" id="prop-preco" class="input-control" min="0" step="1" placeholder="Ex.: 650000" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="prop-bairro">Bairro <span>*</span></label>
+                  <input type="text" id="prop-bairro" class="input-control" placeholder="Ex.: Barra Olímpica" required />
+                </div>
+
+                <div class="form-group form-group--full" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                  <div class="form-group">
+                    <label class="form-label" for="prop-quartos">Quartos</label>
+                    <input type="number" id="prop-quartos" class="input-control" min="0" value="0" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prop-banheiros">Banheiros</label>
+                    <input type="number" id="prop-banheiros" class="input-control" min="0" value="1" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="prop-area">Área (m²)</label>
+                    <input type="number" id="prop-area" class="input-control" min="0" value="0" />
+                  </div>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="prop-descricao">Descrição</label>
+                  <textarea id="prop-descricao" class="textarea-control" rows="3" placeholder="Diferenciais, condomínio, vaga de garagem, sol da manhã, proximidades..."></textarea>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.88rem; font-weight: 600; color: var(--navy-900);">
+                    <input type="checkbox" id="prop-destaque" style="width: 18px; height: 18px; accent-color: var(--brand-orange);" />
+                    Destacar este imóvel no topo da Vitrine
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" id="btn-submit-prop" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 20px;">
+                Publicar na Vitrine
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Stats + Property List -->
+          <div>
+            <div class="stats-row">
+              <div class="stat-tile">
+                <div class="stat-tile-value" id="stat-total">0</div>
+                <div class="stat-tile-label">Total cadastrados</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-value" id="stat-ativos" style="color: var(--success);">0</div>
+                <div class="stat-tile-label">Ativos na vitrine</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-tile-value" id="stat-inativos" style="color: var(--brand-orange);">0</div>
+                <div class="stat-tile-label">Vendidos / Alugados</div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap;">
+              <div class="segmented-toggle" role="tablist">
+                <button type="button" class="seg-btn active" data-tab="todos">Todos</button>
+                <button type="button" class="seg-btn" data-tab="ativos">Na Vitrine</button>
+                <button type="button" class="seg-btn" data-tab="inativos">Fora da Vitrine</button>
+              </div>
+              <span id="list-hint" style="font-size: 0.82rem; color: var(--text-muted);">Alterações refletem na vitrine na hora</span>
+            </div>
+
+            <div id="manager-list" class="manager-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Official Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="brand-lockup brand-lockup--light" style="margin-bottom: 18px;">
+            <div class="brand-mark">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 25L24 9L40 25" stroke="#53B0F0" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 27V34C14 37.3137 16.6863 40 20 40H28C31.3137 40 34 37.3137 34 34V27" stroke="#53B0F0" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="brand-wordmark">
+              <span class="brand-name">Leticia Dutra</span>
+              <span class="brand-subtitle">Gestora Imobiliária</span>
+            </div>
+          </a>
+          <p style="font-size: 0.9rem; line-height: 1.65; max-width: 310px;">
+            Gestão imobiliária, locação e venda consultiva conduzida com transparência, precisão técnica e atendimento próximo na Barra Olímpica, Rio de Janeiro.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Vitrine de Imóveis</a></li>
+            <li><a href="servicos.html">Nossos Serviços</a></li>
+            <li><a href="gerenciar.html" rel="nofollow">Área da gestora</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Dados Oficiais</h4>
+          <div class="footer-official-item">
+            <div><strong>Letícia Dutra</strong><br/>Gestora Imobiliária • <span class="nowrap">CRECI-RJ 071324</span></div>
+          </div>
+          <div class="footer-official-item">
+            <div><strong>LMC Imobiliária Ltda</strong><br/>CRECI-RJ 12174</div>
+          </div>
+          <div class="footer-official-item">
+            <div><strong>CNPJ:</strong> 00.000.000/0001-00</div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contato &amp; Endereço</h4>
+          <div class="footer-official-item">
+            <div>Av. Olof Palme, 765, sala 402<br/>Barra Olímpica — Rio de Janeiro, RJ</div>
+          </div>
+          <div class="footer-official-item">
+            <div><strong>Telefone / WhatsApp:</strong> <a href="https://wa.me/552124427634" target="_blank" rel="noopener" style="color: #FFFFFF;">(21) 2442-7634</a></div>
+          </div>
+          <div class="footer-official-item">
+            <div><strong>E-mail:</strong> <a href="mailto:contato@lmcimobiliaria.com.br" style="color: #FFFFFF;">contato@lmcimobiliaria.com.br</a></div>
+          </div>
+          <div class="footer-official-item">
+            <div><strong>Instagram:</strong> <a href="https://instagram.com/corretoraleticiadutra" target="_blank" rel="noopener" style="color: #FDBA8C;">@corretoraleticiadutra</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footer-year"></span> LMC Imobiliária Ltda — Todos os direitos reservados.</span>
+        <span>Letícia Dutra • CRECI-RJ 071324 | Empresa CRECI-RJ 12174</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/552124427634?text=Ol%C3%A1%20Let%C3%ADcia!%20Preciso%20de%20suporte%20na%20LMC%20Imobili%C3%A1ria." target="_blank" rel="noopener" class="whatsapp-float" aria-label="Falar com Letícia Dutra no WhatsApp">
+    <svg class="wa-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+    <span>Falar no WhatsApp</span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+      const $ = (id) => document.getElementById(id);
+      const arrivedFromRecoveryLink = /type=recovery/.test(window.location.hash);
+
+      // Gate / session
+      const gate = $('admin-gate');
+      const app = $('admin-app');
+      const loginForm = $('login-form');
+      const loginBtn = $('btn-login');
+      const loginMsg = $('login-message');
+      const resetForm = $('reset-form');
+      const resetMsg = $('reset-message');
+      const sessionUser = $('session-user');
+      const logoutBtn = $('btn-logout');
+
+      // Manager
+      let currentTab = 'todos';
+      let currentPhotoData = '';
+      let cache = [];
+      let saving = false;
+
+      const form = $('property-form');
+      const formHeading = $('form-heading');
+      const submitBtn = $('btn-submit-prop');
+      const cancelEditBtn = $('btn-cancel-edit');
+      const idInput = $('prop-id');
+      const fileInput = $('prop-foto-file');
+      const urlInput = $('prop-foto-url');
+      const photoPreview = $('photo-preview');
+      const uploadPlaceholder = $('upload-placeholder');
+      const removePhotoBtn = $('btn-remove-photo');
+      const listEl = $('manager-list');
+      const tabButtons = document.querySelectorAll('[data-tab]');
+
+      /* ---------------- Acesso ---------------- */
+
+      function showMessage(el, text, kind) {
+        el.textContent = text;
+        el.className = 'form-alert' + (kind === 'ok' ? ' form-alert--ok' : '');
+        el.hidden = !text;
+      }
+
+      function showGate(view) {
+        app.hidden = true;
+        gate.hidden = false;
+        ['login', 'denied', 'reset'].forEach((v) => { $('gate-' + v).hidden = v !== view; });
+        if (view === 'login') setTimeout(() => $('login-email').focus(), 50);
+      }
+
+      async function showApp(user) {
+        gate.hidden = true;
+        app.hidden = false;
+        sessionUser.textContent = user ? user.email : '';
+        logoutBtn.hidden = !user;
+        $('local-mode-banner').hidden = PropertyStore.mode !== 'local';
+        await refreshList();
+      }
+
+      async function checkAccess() {
+        if (PropertyStore.mode === 'local') return showApp(null);
+
+        if (PropertyStore.mode === 'unavailable') {
+          showGate('login');
+          showMessage(loginMsg, 'Não foi possível conectar ao banco de dados. Verifique a internet e recarregue a página.');
+          return;
+        }
+
+        const user = await AdminAuth.getUser();
+        if (!user) return showGate('login');
+        if (arrivedFromRecoveryLink) return showGate('reset');
+
+        let allowed = false;
+        try {
+          allowed = await AdminAuth.isAdmin();
+        } catch (err) {
+          showGate('login');
+          showMessage(loginMsg, describeError(err));
+          return;
+        }
+
+        if (!allowed) {
+          $('denied-email').textContent = user.email;
+          return showGate('denied');
+        }
+        return showApp(user);
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = $('login-email').value;
+        const password = $('login-password').value;
+        if (!email || !password) {
+          showMessage(loginMsg, 'Informe o e-mail e a senha.');
+          return;
+        }
+        showMessage(loginMsg, '');
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Entrando...';
+        try {
+          await AdminAuth.signIn(email, password);
+          $('login-password').value = '';
+          await checkAccess();
+        } catch (err) {
+          showMessage(loginMsg, describeError(err));
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'Entrar no painel';
+        }
+      });
+
+      $('btn-forgot').addEventListener('click', async () => {
+        const email = $('login-email').value.trim();
+        if (!email) {
+          showMessage(loginMsg, 'Digite seu e-mail acima e clique de novo em "Esqueci minha senha".');
+          $('login-email').focus();
+          return;
+        }
+        try {
+          await AdminAuth.sendPasswordReset(email);
+          showMessage(loginMsg, 'Se este e-mail estiver cadastrado, você vai receber um link para criar uma nova senha.', 'ok');
+        } catch (err) {
+          showMessage(loginMsg, describeError(err));
+        }
+      });
+
+      resetForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const p1 = $('reset-password').value;
+        const p2 = $('reset-password-2').value;
+        if (p1.length < 8) return showMessage(resetMsg, 'A senha precisa ter pelo menos 8 caracteres.');
+        if (p1 !== p2) return showMessage(resetMsg, 'As duas senhas não são iguais.');
+        const btn = $('btn-reset');
+        btn.disabled = true;
+        try {
+          await AdminAuth.updatePassword(p1);
+          resetForm.reset();
+          history.replaceState(null, '', window.location.pathname);
+          showToast('Senha atualizada!');
+          const user = await AdminAuth.getUser();
+          if (await AdminAuth.isAdmin()) showApp(user); else showGate('denied');
+        } catch (err) {
+          showMessage(resetMsg, describeError(err));
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      async function logout() {
+        await AdminAuth.signOut();
+        cache = [];
+        resetForm.reset();
+        resetPropertyForm();
+        showGate('login');
+      }
+      logoutBtn.addEventListener('click', logout);
+      $('btn-denied-logout').addEventListener('click', logout);
+
+      AdminAuth.onChange((event) => {
+        if (event === 'PASSWORD_RECOVERY') showGate('reset');
+        if (event === 'SIGNED_OUT' && !app.hidden) showGate('login');
+      });
+
+      /* ---------------- Foto ---------------- */
+
+      function setPhotoPreview(src) {
+        currentPhotoData = src || '';
+        if (currentPhotoData) {
+          photoPreview.src = currentPhotoData;
+          photoPreview.style.display = 'block';
+          uploadPlaceholder.style.display = 'none';
+          removePhotoBtn.style.display = 'inline-flex';
+        } else {
+          photoPreview.removeAttribute('src');
+          photoPreview.style.display = 'none';
+          uploadPlaceholder.style.display = 'block';
+          removePhotoBtn.style.display = 'none';
+        }
+      }
+
+      fileInput.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file);
+          urlInput.value = '';
+          setPhotoPreview(dataUrl);
+        } catch {
+          showToast('Não foi possível ler esta imagem.');
+        }
+      });
+
+      urlInput.addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (val) {
+          setPhotoPreview(val);
+        } else if (!fileInput.files.length) {
+          setPhotoPreview('');
+        }
+      });
+
+      removePhotoBtn.addEventListener('click', () => {
+        fileInput.value = '';
+        urlInput.value = '';
+        setPhotoPreview('');
+      });
+
+      /* ---------------- Formulário ---------------- */
+
+      function resetPropertyForm() {
+        form.reset();
+        idInput.value = '';
+        fileInput.value = '';
+        urlInput.value = '';
+        setPhotoPreview('');
+        formHeading.textContent = 'Novo Imóvel';
+        submitBtn.textContent = 'Publicar na Vitrine';
+        cancelEditBtn.style.display = 'none';
+      }
+
+      cancelEditBtn.addEventListener('click', resetPropertyForm);
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (saving) return;
+
+        const titulo = $('prop-titulo').value.trim();
+        const preco = $('prop-preco').value;
+        const bairro = $('prop-bairro').value.trim();
+        if (!titulo || preco === '' || !bairro) {
+          showToast('Preencha título, preço e bairro.');
+          return;
+        }
+
+        const payload = {
+          titulo,
+          finalidade: $('prop-finalidade').value,
+          tipo: $('prop-tipo').value,
+          preco,
+          bairro,
+          quartos: $('prop-quartos').value,
+          banheiros: $('prop-banheiros').value,
+          area: $('prop-area').value,
+          descricao: $('prop-descricao').value,
+          destaque: $('prop-destaque').checked,
+          foto: currentPhotoData
+        };
+
+        const editingId = idInput.value;
+        const label = submitBtn.textContent;
+        saving = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Salvando...';
+        try {
+          if (editingId) {
+            await PropertyStore.update(editingId, payload);
+            showToast('Imóvel atualizado com sucesso!');
+          } else {
+            await PropertyStore.add(payload);
+            showToast('Imóvel publicado na vitrine!');
+          }
+          resetPropertyForm();
+          await refreshList();
+        } catch (err) {
+          submitBtn.textContent = label;
+          showToast('Não foi possível salvar: ' + describeError(err));
+        } finally {
+          saving = false;
+          submitBtn.disabled = false;
+          if (submitBtn.textContent === 'Salvando...') submitBtn.textContent = label;
+        }
+      });
+
+      function startEdit(id) {
+        const item = cache.find((p) => p.id === id);
+        if (!item) return;
+
+        idInput.value = item.id;
+        $('prop-titulo').value = item.titulo;
+        $('prop-finalidade').value = item.finalidade;
+        $('prop-tipo').value = item.tipo;
+        $('prop-preco').value = item.preco;
+        $('prop-bairro').value = item.bairro;
+        $('prop-quartos').value = item.quartos;
+        $('prop-banheiros').value = item.banheiros;
+        $('prop-area').value = item.area;
+        $('prop-descricao').value = item.descricao;
+        $('prop-destaque').checked = Boolean(item.destaque);
+
+        urlInput.value = item.foto && item.foto.startsWith('http') ? item.foto : '';
+        fileInput.value = '';
+        setPhotoPreview(item.foto || '');
+
+        formHeading.textContent = `Editando (${item.id})`;
+        submitBtn.textContent = 'Salvar Alterações';
+        cancelEditBtn.style.display = 'inline-flex';
+        form.closest('.manager-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      /* ---------------- Lista ---------------- */
+
+      async function refreshList() {
+        listEl.innerHTML = '<div class="empty-state" style="padding: 36px 24px;"><p style="margin: 0;">Carregando imóveis...</p></div>';
+        try {
+          cache = await PropertyStore.getAll();
+          renderManagerList();
+        } catch (err) {
+          listEl.innerHTML = `
+            <div class="empty-state" style="padding: 40px 24px;">
+              <h3 style="font-size: 1.15rem;">Não foi possível carregar os imóveis</h3>
+              <p style="font-size: 0.92rem;">${escapeHtml(describeError(err))}</p>
+              <button type="button" class="btn btn-navy btn-sm" id="btn-retry-list">Tentar novamente</button>
+            </div>`;
+          $('btn-retry-list').addEventListener('click', refreshList);
+        }
+      }
+
+      function renderManagerList() {
+        const all = cache;
+        const ativos = all.filter((p) => p.status !== 'indisponivel');
+        const inativos = all.filter((p) => p.status === 'indisponivel');
+
+        $('stat-total').textContent = all.length;
+        $('stat-ativos').textContent = ativos.length;
+        $('stat-inativos').textContent = inativos.length;
+
+        const visible = currentTab === 'ativos' ? ativos : (currentTab === 'inativos' ? inativos : all);
+
+        if (visible.length === 0) {
+          const msg = all.length === 0
+            ? 'Nenhum imóvel cadastrado ainda. Preencha o formulário ao lado para publicar o primeiro imóvel real na vitrine.'
+            : 'Nenhum imóvel nesta categoria.';
+          listEl.innerHTML = `
+            <div class="empty-state" style="padding: 46px 24px;">
+              <div class="empty-state-icon" style="width: 58px; height: 58px;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <h3 style="font-size: 1.2rem;">Pronto para começar</h3>
+              <p style="margin-bottom: 0; font-size: 0.92rem;">${msg}</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = visible.map((item) => {
+          const isInactive = item.status === 'indisponivel';
+          const imgSrc = item.foto || getFallbackPropertyImage();
+          const priceSuffix = item.finalidade === 'alugar' ? '/mês' : '';
+          const statusBadge = isInactive
+            ? `<span class="pill-badge pill-badge--sold">Fora da vitrine (${escapeHtml(item.statusMotivo || 'Vendido/Alugado')})</span>`
+            : `<span class="pill-badge pill-badge--success">Na Vitrine</span>`;
+          const destaqueBadge = item.destaque && !isInactive
+            ? `<span class="pill-badge pill-badge--orange">Destaque</span>`
+            : '';
+
+          const toggleLabel = isInactive ? 'Voltar para a vitrine' : 'Vendi / Aluguei — tirar da vitrine';
+          const toggleClass = isInactive ? 'btn-primary' : 'btn-orange';
+
+          return `
+            <article class="manager-item ${isInactive ? 'manager-item--inactive' : ''}">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.titulo)}" class="manager-item-img" loading="lazy" />
+              <div>
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 6px;">
+                  ${statusBadge}
+                  ${destaqueBadge}
+                  <span class="pill-badge pill-badge--blue">${getFinalidadeLabel(item.finalidade)} • ${escapeHtml(item.tipo)}</span>
+                </div>
+                <h3 style="font-family: var(--font-display); font-size: 1.08rem; font-weight: 800; color: var(--navy-900); margin-bottom: 4px;">${escapeHtml(item.titulo)}</h3>
+                <div style="font-size: 0.88rem; color: var(--text-secondary);">
+                  <strong style="color: var(--brand-blue);">${formatCurrency(item.preco)}${priceSuffix}</strong>
+                  • ${escapeHtml(item.bairro)} • ${item.quartos} qtos • ${item.banheiros} banh • ${item.area} m²
+                </div>
+                <div class="manager-item-actions">
+                  <button type="button" class="btn ${toggleClass} btn-sm" data-action="toggle" data-id="${escapeHtml(item.id)}">${toggleLabel}</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-action="edit" data-id="${escapeHtml(item.id)}">Editar</button>
+                  <button type="button" class="btn btn-danger-soft btn-sm" data-action="delete" data-id="${escapeHtml(item.id)}">Excluir</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentTab = btn.dataset.tab;
+          renderManagerList();
+        });
+      });
+
+      listEl.addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn || btn.disabled) return;
+
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === 'edit') {
+          startEdit(id);
+          return;
+        }
+
+        const item = cache.find((p) => p.id === id);
+        if (!item) return;
+        if (action === 'delete' && !window.confirm(`Tem certeza que deseja excluir "${item.titulo}"?`)) return;
+
+        btn.disabled = true;
+        try {
+          if (action === 'toggle') {
+            const updated = await PropertyStore.toggleAvailability(id);
+            showToast(updated && updated.status === 'indisponivel'
+              ? 'Imóvel retirado da vitrine (Vendido/Alugado).'
+              : 'Imóvel recolocado na vitrine!');
+          } else if (action === 'delete') {
+            await PropertyStore.delete(id);
+            if (idInput.value === id) resetPropertyForm();
+            showToast('Imóvel excluído.');
+          }
+          await refreshList();
+        } catch (err) {
+          btn.disabled = false;
+          showToast('Não foi possível concluir: ' + describeError(err));
+        }
+      });
+
+      checkAccess();
+    })();
+  </script>
+</body>
+</html>
