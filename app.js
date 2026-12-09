@@ -294,9 +294,11 @@ const AdminAuth = {
 
   async isAdmin() {
     if (!supa) return false;
-    const { data, error } = await supa.rpc('is_admin');
+    // A regra do banco só deixa cada pessoa ver a própria linha em "admins":
+    // se a linha voltar, quem está logado é a gestora.
+    const { data, error } = await supa.from('admins').select('email').limit(1);
     if (error) throw error;
-    return data === true;
+    return Array.isArray(data) && data.length > 0;
   },
 
   async signIn(email, password) {
@@ -335,6 +337,13 @@ const AdminAuth = {
 
 function describeError(err) {
   if (!err) return 'Erro inesperado.';
+  const code = err.code || '';
+  if (code === 'PGRST205' || code === '42P01' || /could not find the table|relation .* does not exist/i.test(err.message || '')) {
+    return 'O banco ainda não foi instalado: rode o arquivo supabase/schema.sql no SQL Editor do Supabase.';
+  }
+  if (/invalid api key|no api key|jwt|apikey/i.test(err.message || '') || code === 'PGRST301') {
+    return 'Chave do Supabase inválida: confira supabaseUrl e supabaseKey no arquivo config.js.';
+  }
   if (/failed to fetch|network/i.test(err.message || '')) return 'Sem conexão com o banco de dados. Verifique a internet e tente de novo.';
   if (/row-level security|permission denied|not authorized/i.test(err.message || '')) return 'Sem permissão: entre com o login da gestora.';
   return err.message || String(err);
