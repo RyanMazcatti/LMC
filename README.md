@@ -22,6 +22,13 @@ O painel não aparece no menu. A gestora acessa por `seusite.vercel.app/gerencia
 
 Sem configurar nada, o site roda em **modo local** (os dados ficam só no navegador de quem cadastrou). Serve para testar, não para publicar.
 
+### Imóveis de exemplo
+- **Modo local:** a vitrine já abre com 6 imóveis de exemplo (comprar e alugar, vários bairros e tipos). Eles somem assim que a gestora os exclui pelo painel.
+- **Com banco:** o banco temporário já tem os mesmos exemplos. No banco da cliente eles **não** entram sozinhos. Se quiser, rode [`supabase/exemplos.sql`](supabase/exemplos.sql) depois do `schema.sql`. Para apagar todos de uma vez:
+  ```sql
+  delete from public.imoveis where id like 'EX-%';
+  ```
+
 ---
 
 ## Banco atual (temporário) e troca para o banco da cliente

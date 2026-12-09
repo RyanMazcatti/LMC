@@ -71,10 +71,66 @@ function dataUrlToBlob(dataUrl) {
 }
 
 /* ---- Modo local (localStorage) ---------------------------------------- */
+/* --------------------------------------------------------------------------
+   Imóveis de exemplo (modo local, sem banco configurado)
+   Aparecem enquanto nada foi salvo neste navegador. Assim que a gestora
+   cadastra, edita ou exclui algo, a lista passa a ser a dela.
+   -------------------------------------------------------------------------- */
+
+const EXEMPLO_NOTA = 'Imóvel de exemplo para demonstração da vitrine.';
+
+const SAMPLE_PROPERTIES = [
+  {
+    id: 'EX-01', titulo: 'Cobertura duplex com piscina e vista livre', finalidade: 'comprar', tipo: 'Cobertura',
+    preco: 2450000, bairro: 'Barra da Tijuca', quartos: 4, banheiros: 4, area: 320,
+    descricao: 'Terraço com piscina e churrasqueira, sala ampla integrada, 3 vagas e condomínio com lazer completo. ' + EXEMPLO_NOTA,
+    foto: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=75', destaque: true
+  },
+  {
+    id: 'EX-02', titulo: 'Apartamento 3 quartos perto do Parque Olímpico', finalidade: 'comprar', tipo: 'Apartamento',
+    preco: 1180000, bairro: 'Barra Olímpica', quartos: 3, banheiros: 2, area: 110,
+    descricao: 'Suíte, varanda gourmet, 2 vagas e infraestrutura de clube. Próximo ao BRT e a shoppings. ' + EXEMPLO_NOTA,
+    foto: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=75', destaque: false
+  },
+  {
+    id: 'EX-03', titulo: 'Casa em condomínio fechado com quintal', finalidade: 'comprar', tipo: 'Casa',
+    preco: 1750000, bairro: 'Recreio dos Bandeirantes', quartos: 4, banheiros: 3, area: 280,
+    descricao: 'Casa duplex com quintal, piscina privativa e segurança 24h, a poucos minutos da praia. ' + EXEMPLO_NOTA,
+    foto: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=75', destaque: false
+  },
+  {
+    id: 'EX-04', titulo: 'Apartamento 2 quartos mobiliado', finalidade: 'alugar', tipo: 'Apartamento',
+    preco: 4200, bairro: 'Barra Olímpica', quartos: 2, banheiros: 2, area: 75,
+    descricao: 'Pronto para morar: mobiliado, com ar-condicionado nos quartos e 1 vaga. Condomínio com piscina e academia. ' + EXEMPLO_NOTA,
+    foto: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=75', destaque: false
+  },
+  {
+    id: 'EX-05', titulo: 'Studio compacto e iluminado', finalidade: 'alugar', tipo: 'Studio / Kitnet',
+    preco: 2600, bairro: 'Jacarepaguá', quartos: 1, banheiros: 1, area: 38,
+    descricao: 'Ideal para quem mora sozinho: cozinha americana, área de serviço e portaria 24h. ' + EXEMPLO_NOTA,
+    foto: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=75', destaque: false
+  },
+  {
+    id: 'EX-06', titulo: 'Sala comercial em centro empresarial', finalidade: 'alugar', tipo: 'Sala Comercial',
+    preco: 3500, bairro: 'Barra da Tijuca', quartos: 0, banheiros: 1, area: 42,
+    descricao: 'Sala de canto com vista aberta, piso elevado, 1 vaga e recepção no prédio. ' + EXEMPLO_NOTA,
+    foto: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=75', destaque: false
+  }
+].map((p, i) => ({
+  ...p,
+  status: 'ativo',
+  statusMotivo: '',
+  // Datas em ordem decrescente para manter a ordem acima na vitrine
+  criadoEm: new Date(Date.UTC(2026, 0, 1) - i * 60000).toISOString(),
+  atualizadoEm: new Date(Date.UTC(2026, 0, 1) - i * 60000).toISOString()
+}));
+
 const LocalBackend = {
   read() {
     try {
-      const parsed = JSON.parse(localStorage.getItem(SITE_CONFIG.storageKey) || '[]');
+      const raw = localStorage.getItem(SITE_CONFIG.storageKey);
+      if (raw === null) return SAMPLE_PROPERTIES.map((p) => ({ ...p }));
+      const parsed = JSON.parse(raw);
       return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
