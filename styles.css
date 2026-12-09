@@ -133,9 +133,14 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 8px 0;
+  gap: 3px 16px;
+  padding: 7px 0;
   flex-wrap: wrap;
+}
+
+/* Quando não cabe em uma linha, os contatos descem alinhados à direita */
+.top-official-right {
+  margin-left: auto;
 }
 
 .top-official-left,
