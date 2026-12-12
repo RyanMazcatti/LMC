@@ -9,14 +9,14 @@
    regras de segurança (RLS) criadas pelo arquivo supabase/schema.sql.
    NUNCA coloque aqui a chave "secret" / "service_role".
 
-   ATENÇÃO: os valores abaixo são de um banco TEMPORÁRIO de demonstração.
-   Troque pelos dados do Supabase da cliente (passo a passo no README.md).
+   Banco definitivo: projeto "RyanMazcatti's Project" (vujofaeryxntijhahbxs),
+   já instalado com o supabase/schema.sql.
 
    Com os dois campos vazios o site roda em MODO LOCAL (demonstração):
    os imóveis ficam salvos só no navegador de quem cadastrou.
    ========================================================================== */
 
 window.LMC_CONFIG = {
-  supabaseUrl: 'https://iusflqttwzzkrzymiarp.supabase.co',
-  supabaseKey: 'sb_publishable_aDutskurE_ShczPS6onLSw_ikKR_OHP'
+  supabaseUrl: 'https://vujofaeryxntijhahbxs.supabase.co',
+  supabaseKey: 'sb_publishable_NNTmKez5yf_R8Trmge7C-w_7AY0An74'
 };

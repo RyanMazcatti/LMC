@@ -22,19 +22,16 @@ O painel não aparece no menu. A gestora acessa por `seusite.vercel.app/gerencia
 
 Sem configurar nada, o site roda em **modo local** (os dados ficam só no navegador de quem cadastrou). Serve para testar, não para publicar.
 
-### Imóveis de exemplo
-- **Modo local:** a vitrine já abre com 6 imóveis de exemplo (comprar e alugar, vários bairros e tipos). Eles somem assim que a gestora os exclui pelo painel.
-- **Com banco:** o banco temporário já tem os mesmos exemplos. No banco da cliente eles **não** entram sozinhos. Se quiser, rode [`supabase/exemplos.sql`](supabase/exemplos.sql) depois do `schema.sql`. Para apagar todos de uma vez:
-  ```sql
-  delete from public.imoveis where id like 'EX-%';
-  ```
+## Banco atual
 
----
+O `config.js` já aponta para o **banco definitivo**: projeto Supabase `RyanMazcatti's Project` (`vujofaeryxntijhahbxs`), com o `schema.sql` instalado (tabelas, regras de segurança e bucket de fotos). A vitrine começa **vazia**, pronta para o primeiro cadastro real.
 
-## Banco atual (temporário) e troca para o banco da cliente
+Para a gestora entrar no painel, falta só o login dela (passo 2 abaixo) e liberar o e-mail:
+```sql
+insert into public.admins (email) values ('email-da-gestora@dominio.com');
+```
 
-O `config.js` deste repositório aponta para um **projeto Supabase temporário de demonstração**, que já está instalado e testado.
-Quando a cliente criar o próprio Supabase, basta seguir o passo a passo abaixo: são **2 valores no `config.js`** e **1 arquivo SQL**. Não precisa mexer em mais nenhum arquivo.
+O passo a passo abaixo serve para instalar o site num **outro** projeto Supabase, se um dia for preciso trocar.
 
 ## Passo a passo (uma vez só, ~10 minutos)
 
@@ -87,8 +84,6 @@ Quando a cliente criar o próprio Supabase, basta seguir o passo a passo abaixo:
 | "Este login não tem permissão" | O e-mail não está em `admins`: rodar o `insert` do passo 3 |
 | "E-mail ou senha incorretos" | Conferir/criar o usuário no passo 2 |
 | Faixa amarela "Modo local" no painel | O `config.js` está vazio |
-
-> Os imóveis cadastrados no banco temporário **não** passam para o banco da cliente. Cadastre os definitivos depois da troca.
 
 ---
 

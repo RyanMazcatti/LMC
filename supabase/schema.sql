@@ -112,6 +112,14 @@ create policy "painel: admin exclui"
   to authenticated
   using ((select private.is_admin()));
 
+-- Acesso da API às tabelas. Projetos novos do Supabase não liberam tabelas
+-- automaticamente; quem decide o que cada um vê/altera são as regras (RLS) acima.
+grant usage on schema public to anon, authenticated;
+grant select on public.imoveis to anon;
+grant select, insert, update, delete on public.imoveis to authenticated;
+grant select on public.admins to authenticated;
+revoke truncate, trigger, references on public.imoveis, public.admins from anon, authenticated;
+
 -- 3) Fotos (Storage) -------------------------------------------------------
 -- Bucket público: qualquer pessoa vê a foto pelo link; só a gestora envia/apaga.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
