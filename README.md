@@ -28,6 +28,13 @@ Sem configurar nada, o site roda em **modo local** (os dados ficam só no navega
 - **Painel da gestora:** <https://lmc-omega.vercel.app/gerenciar.html>
 - Hospedagem: Vercel, time `criae2`, projeto `lmc`, ligado ao GitHub `RyanMazcatti/LMC`. Cada `git push` na `main` publica sozinho.
 
+## Se o banco cair: a vitrine continua no ar
+
+- **Cópia de segurança:** todo dia às 06:17 (Brasília) um robô do GitHub (`.github/workflows/backup-vitrine.yml`) copia os imóveis ativos e as fotos para a pasta `backup/` e publica. Se o Supabase cair, for pausado ou demorar mais de 8 s, a vitrine mostra essa cópia sozinha; o visitante não percebe. Só o **painel** fica parado até o banco voltar.
+- **Imóvel novo aparece na cópia em até 1 dia.** Para copiar na hora: GitHub → **Actions → Cópia de segurança da vitrine → Run workflow**.
+- **Despertador do banco:** o mesmo robô e a Vercel (`/api/keepalive`, uma vez por dia) acessam o banco diariamente, para o plano grátis do Supabase não pausar por falta de uso.
+- **Se o robô falhar**, o GitHub manda e-mail para o dono do repositório. Normalmente é o projeto pausado: Supabase → projeto → **Restore project**. A cópia anterior não é apagada.
+
 ## Banco atual
 
 O `config.js` já aponta para o **banco definitivo**: projeto Supabase `RyanMazcatti's Project` (`vujofaeryxntijhahbxs`), com o `schema.sql` instalado (tabelas, regras de segurança e bucket de fotos). A vitrine começa **vazia**, pronta para o primeiro cadastro real.

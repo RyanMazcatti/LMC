@@ -214,6 +214,31 @@ const UnavailableBackend = new Proxy({}, {
 
 const DB_BACKEND = DB_MODE === 'supabase' ? SupabaseBackend : (DB_MODE === 'local' ? LocalBackend : UnavailableBackend);
 
+/* ---- Cópia de segurança da vitrine ------------------------------------ */
+const VITRINE_BACKUP_URL = 'backup/imoveis.json';
+const VITRINE_DB_TIMEOUT_MS = 8000;
+
+function withTimeout(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('O banco demorou demais para responder.')), ms);
+    promise.then(
+      (v) => { clearTimeout(timer); resolve(v); },
+      (e) => { clearTimeout(timer); reject(e); }
+    );
+  });
+}
+
+async function loadVitrineBackup() {
+  try {
+    const r = await fetch(VITRINE_BACKUP_URL, { cache: 'no-cache' });
+    if (!r.ok) return null;
+    const data = await r.json();
+    return Array.isArray(data.imoveis) ? data : null;
+  } catch {
+    return null;
+  }
+}
+
 /* ---- API usada pelas páginas -------------------------------------------- */
 const PropertyStore = {
   mode: DB_MODE,
@@ -222,8 +247,24 @@ const PropertyStore = {
     return DB_BACKEND.list({ includeInactive: true });
   },
 
-  getActive() {
-    return DB_BACKEND.list({ includeInactive: false });
+  // Vitrine pública: se o banco cair, for pausado ou demorar, mostra a cópia
+  // de segurança (backup/imoveis.json, atualizada todo dia pelo robô do GitHub).
+  // source: 'banco' | 'copia' | 'local'
+  source: DB_MODE === 'local' ? 'local' : 'banco',
+
+  async getActive() {
+    if (DB_MODE === 'local') return DB_BACKEND.list({ includeInactive: false });
+    try {
+      const list = await withTimeout(DB_BACKEND.list({ includeInactive: false }), VITRINE_DB_TIMEOUT_MS);
+      this.source = 'banco';
+      return list;
+    } catch (err) {
+      const copia = await loadVitrineBackup();
+      if (!copia) throw err;
+      console.warn('[LMC] Banco indisponível; vitrine exibindo a cópia de segurança de', copia.atualizadoEm, err);
+      this.source = 'copia';
+      return copia.imoveis.filter((p) => p.status === 'ativo');
+    }
   },
 
   getById(id) {

@@ -1,0 +1,8 @@
+{
+  "crons": [
+    { "path": "/api/keepalive", "schedule": "43 14 * * *" }
+  ],
+  "functions": {
+    "api/keepalive.js": { "includeFiles": "config.js" }
+  }
+}
