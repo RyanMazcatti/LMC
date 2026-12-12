@@ -22,6 +22,12 @@ O painel não aparece no menu. A gestora acessa por `seusite.vercel.app/gerencia
 
 Sem configurar nada, o site roda em **modo local** (os dados ficam só no navegador de quem cadastrou). Serve para testar, não para publicar.
 
+## Site no ar
+
+- **Vitrine:** <https://lmc-omega.vercel.app>
+- **Painel da gestora:** <https://lmc-omega.vercel.app/gerenciar.html>
+- Hospedagem: Vercel, time `criae2`, projeto `lmc`, ligado ao GitHub `RyanMazcatti/LMC`. Cada `git push` na `main` publica sozinho.
+
 ## Banco atual
 
 O `config.js` já aponta para o **banco definitivo**: projeto Supabase `RyanMazcatti's Project` (`vujofaeryxntijhahbxs`), com o `schema.sql` instalado (tabelas, regras de segurança e bucket de fotos). A vitrine começa **vazia**, pronta para o primeiro cadastro real.
@@ -67,8 +73,8 @@ O passo a passo abaixo serve para instalar o site num **outro** projeto Supabase
 ### 5. Recomendado: fechar cadastros e ajustar "Esqueci minha senha"
 - **Authentication → Sign In / Providers → Email** → desligue **Allow new users to sign up**. Mesmo ligado, ninguém de fora consegue mexer nos imóveis; desligar só evita contas desconhecidas.
 - **Authentication → URL Configuration**:
-  - **Site URL**: `https://SEU-SITE.vercel.app`
-  - **Redirect URLs**: adicione `https://SEU-SITE.vercel.app/gerenciar.html`
+  - **Site URL**: `https://lmc-omega.vercel.app`
+  - **Redirect URLs**: adicione `https://lmc-omega.vercel.app/gerenciar.html`
 
 ### Publicar na Vercel (primeira vez)
 1. Envie esta pasta para um repositório no GitHub.
@@ -88,7 +94,7 @@ O passo a passo abaixo serve para instalar o site num **outro** projeto Supabase
 ---
 
 ## Dia a dia da gestora
-1. Acessar `https://SEU-SITE.vercel.app/gerenciar.html` e entrar com e-mail e senha.
+1. Acessar `https://lmc-omega.vercel.app/gerenciar.html` e entrar com e-mail e senha.
 2. **Publicar na Vitrine**: foto (do celular/computador ou link), título, finalidade, tipo, preço, bairro, quartos, banheiros, área, descrição e destaque.
 3. **Vendi / Aluguei — tirar da vitrine**: some do site na hora; **Voltar para a vitrine** recoloca.
 4. **Editar** e **Excluir** (a foto é apagada junto).
